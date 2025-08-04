@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="MinimalsTestSuite" verbose="1" parallel="false" thread-count="1">
+    
+    <!-- Suite-level parameters -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="headless" value="false"/>
+    <parameter name="timeout" value="30"/>
+    
+    <!-- Test 1: Billing Test -->
+    <test name="BillingTest" preserve-order="true">
+        <parameter name="testDescription" value="Update billing information test"/>
+        <classes>
+            <class name="com.minimals.tests.BillingTest">
+                <methods>
+                    <include name="testUpdateBillingInformation"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Test 2: Order Search Test -->
+    <test name="OrderSearchTest" preserve-order="true">
+        <parameter name="testDescription" value="Search orders functionality test"/>
+        <classes>
+            <class name="com.minimals.tests.OrderSearchTest">
+                <methods>
+                    <include name="testSearchOrders"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Test 3: Job Filter Test -->
+    <test name="JobFilterTest" preserve-order="true">
+        <parameter name="testDescription" value="Filter jobs by employment type test"/>
+        <classes>
+            <class name="com.minimals.tests.JobFilterTest">
+                <methods>
+                    <include name="testFilterJobsByEmploymentType"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Test 4: Chat Test -->
+    <test name="ChatTest" preserve-order="true">
+        <parameter name="testDescription" value="Send chat messages test"/>
+        <classes>
+            <class name="com.minimals.tests.ChatTest">
+                <methods>
+                    <include name="testSendChatMessage"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Test 5: File Manager Test -->
+    <test name="FileManagerTest" preserve-order="true">
+        <parameter name="testDescription" value="Delete files functionality test"/>
+        <classes>
+            <class name="com.minimals.tests.FileManagerTest">
+                <methods>
+                    <include name="testDeleteFiles"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Listeners for reporting -->
+    <listeners>
+        <listener class-name="com.aventstack.extentreports.testng.listener.ExtentITestNGIReporter"/>
+    </listeners>
+    
+</suite>
